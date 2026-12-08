@@ -4,11 +4,6 @@ on:
   push:
     branches:
       - main
-      - ans
-  pull_request:
-    branches:
-      - main
-      - ans
   workflow_dispatch:
 
 permissions:
@@ -172,7 +167,7 @@ jobs:
             echo "==> Updating repository files..."
             cd /data/wms-simple/repo
             git fetch origin
-            git checkout ans || git checkout main
+            git checkout main
             git pull
 
             echo "==> Recreating application containers with updated images..."
